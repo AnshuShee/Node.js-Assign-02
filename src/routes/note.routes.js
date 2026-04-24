@@ -16,7 +16,8 @@ const {
   getPinnedNotes,
   filterByCategory,
   filterByDateRange,
-  paginateNotes
+  paginateNotes,
+  paginateByCategory
 } = require("../controllers/note.controller");
 
 const router = express.Router();
@@ -52,5 +53,7 @@ router.get("/filter/category", filterByCategory);
 router.get("/filter/date-range", filterByDateRange);
 
 router.get("/paginate", paginateNotes);
+
+router.get("/paginate/category/:category", paginateByCategory);
 
 module.exports = router;
