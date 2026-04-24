@@ -8,7 +8,8 @@ const {
   replaceNote,
   updateNote,
   deleteNote,
-  deleteBulkNotes
+  deleteBulkNotes,
+  getNotesByCategory
 } = require("../controllers/note.controller");
 
 const router = express.Router();
@@ -28,5 +29,7 @@ router.patch("/:id", updateNote);
 router.delete("/:id", deleteNote);
 
 router.delete("/bulk", deleteBulkNotes);
+
+router.get("/category/:category", getNotesByCategory);
 
 module.exports = router;
