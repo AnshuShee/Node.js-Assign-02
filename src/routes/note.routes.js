@@ -12,7 +12,8 @@ const {
   getNotesByCategory,
   getNotesByStatus,
   getNoteSummary,
-  filterNotes
+  filterNotes,
+  getPinnedNotes
 } = require("../controllers/note.controller");
 
 const router = express.Router();
@@ -40,5 +41,7 @@ router.get("/status/:isPinned", getNotesByStatus);
 router.get("/:id/summary", getNoteSummary);
 
 router.get("/filter", filterNotes);
+
+router.get("/filter/pinned", getPinnedNotes);
 
 module.exports = router;
