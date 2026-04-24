@@ -10,7 +10,8 @@ const {
   deleteNote,
   deleteBulkNotes,
   getNotesByCategory,
-  getNotesByStatus
+  getNotesByStatus,
+  getNoteSummary
 } = require("../controllers/note.controller");
 
 const router = express.Router();
@@ -34,5 +35,7 @@ router.delete("/bulk", deleteBulkNotes);
 router.get("/category/:category", getNotesByCategory);
 
 router.get("/status/:isPinned", getNotesByStatus);
+
+router.get("/:id/summary", getNoteSummary);
 
 module.exports = router;
